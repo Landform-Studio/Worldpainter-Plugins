@@ -1,0 +1,19 @@
+{
+  "format": "worldpainter-plugin",
+  "api": 1,
+  "id": "blender",
+  "version": "1.0.0",
+  "name": "Blender Export",
+  "description": "Save editable GLB scenes with materials and embedded block textures.",
+  "author": "WorldPainter 2027",
+  "help": [
+    "Enable Blender Export in Plugins → Installed.",
+    "Open a project, choose Export or press Ctrl+E, then select Blender.",
+    "Save the GLB and choose Open in Blender, or import it with File → Import → glTF 2.0."
+  ],
+  "contributes": {
+    "type": "export",
+    "host": "blender-glb",
+    "label": "Blender"
+  }
+}
