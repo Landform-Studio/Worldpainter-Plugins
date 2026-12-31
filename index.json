@@ -1,0 +1,26 @@
+{
+  "format": "worldpainter-index",
+  "api": 1,
+  "packages": [
+    {
+      "id": "blender",
+      "version": "1.0.0",
+      "name": "Blender Export",
+      "description": "Save editable GLB scenes with materials and embedded block textures.",
+      "author": "WorldPainter 2027",
+      "kind": "export",
+      "file": "packages/blender-1.0.0.wpp",
+      "sha256": "75cb1c37c46553547df5260950e7f310dccda7d8bbbc9a4cb982d69bb0ad470a"
+    },
+    {
+      "id": "wave-ridges",
+      "version": "1.0.0",
+      "name": "Wave Ridges",
+      "description": "A programmable terrain generator that builds rising ridges and diagonal channels.",
+      "author": "WorldPainter 2027",
+      "kind": "terrain",
+      "file": "packages/wave-ridges-1.0.0.wpp",
+      "sha256": "3a8e70d196a52033731fa982846ea275d06b8b925dda813a354743560cb0acaf"
+    }
+  ]
+}
