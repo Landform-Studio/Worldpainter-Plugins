@@ -2,7 +2,7 @@
   "format": "worldpainter-plugin",
   "api": 1,
   "id": "blender",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Blender Export",
   "description": "Save editable GLB scenes with materials and embedded block textures.",
   "author": "WorldPainter 2027",
