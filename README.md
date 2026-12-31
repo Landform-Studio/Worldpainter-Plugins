@@ -4,7 +4,7 @@ Connect this public repository under **Home → Plugins → GitHub catalog** usi
 
 | Package | What it adds |
 |---|---|
-| [Blender Export](packages/blender-1.0.0.wpp) | A Blender export tab for textured GLB scenes |
+| [Blender Export](packages/blender-1.1.0.wpp) | A Blender export tab for textured GLB scenes, with its own logo |
 | [Wave Ridges](packages/wave-ridges-1.0.0.wpp) | A WebAssembly terrain generator |
 
 You can also save a WPP file and select it with **Add manual**. After installation, switch to **Installed** and turn on the plugin.
