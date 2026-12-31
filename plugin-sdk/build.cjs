@@ -1,10 +1,15 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { readPackage, MAX_FILE } = require("../src/plugin-format.cjs");
+const { readPackage, MAX_FILE, MAX_LOGO } = require("../src/plugin-format.cjs");
 const { inspectWasm } = require("../src/plugin-wasm.cjs");
 
 function buildPlugin(project, destination) {
   const manifest = JSON.parse(fs.readFileSync(path.join(project, "plugin.json"), "utf8"));
+  const logo = path.join(project, "logo.png");
+  if (fs.existsSync(logo)) {
+    if (fs.statSync(logo).size > MAX_LOGO) throw Error("logo.png exceeds 48 KB.");
+    manifest.logo = fs.readFileSync(logo).toString("base64");
+  }
   if (manifest.contributes?.generator === "wasm") {
     const bytes = fs.readFileSync(path.join(project, "terrain.wasm"));
     inspectWasm(bytes);
