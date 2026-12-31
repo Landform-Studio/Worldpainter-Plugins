@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { API, readPackage, readIndex, pluginVersionOrder, MAX_FILE } = require("../src/plugin-format.cjs");
+const { API, readPackage, readIndex, pluginVersionOrder, MAX_FILE, MAX_INDEX_LOGO } = require("../src/plugin-format.cjs");
 const { inspectWasm } = require("../src/plugin-wasm.cjs");
 
 function buildIndex(directory) {
@@ -19,8 +19,9 @@ function buildIndex(directory) {
       throw Error("Name the package <id>-<version>.wpp: " + name);
     const current = packages.get(plugin.id);
     if (current && pluginVersionOrder(plugin.version, current.version) <= 0) continue;
-    const { id, version, name: label, description, author } = plugin;
+    const { id, version, name: label, description, author, logo } = plugin;
     packages.set(id, { id, version, name: label, description, author, kind, file: "packages/" + name,
+      ...(logo && Buffer.from(logo, "base64").length <= MAX_INDEX_LOGO ? { logo } : {}),
       sha256: createHash("sha256").update(bytes).digest("hex") });
   }
   const index = { format: "worldpainter-index", api: API, packages: [...packages.values()] };
