@@ -16,6 +16,8 @@ Use the [Blender Export example](examples/blender-export/plugin.json) for an exp
 | `help` | Optional list of up to eight short instructions shown behind the help icon |
 | `contributes` | Contribution object for a terrain generator or GLB exporter |
 
+Place an optional `logo.png` next to `plugin.json`. The builder embeds it in the package. PNGs can be up to 48 KB and 1024 × 1024 pixels. Logos up to 8 KB also appear in Discover before installation. Use a transparent background and leave a little room around the artwork.
+
 ### Terrain presets
 
 Set `contributes.type` to `terrain` and `generator` to `blank`, `flat`, `peaks`, `islands` or `crater`. Supply integer defaults for `seed`, `sea` and `baseHeight`. Sea level can range from −63 to 250 and base height from −63 to 319. Enabled terrain plugins appear under Installed with **Use preset**.
@@ -58,4 +60,4 @@ node plugin-sdk/index.cjs path/to/catalog
 
 Commit the packages and generated `index.json` together to the repository's default branch. The index lists the newest version of each plugin and includes a SHA-256 checksum for each file. A checksum verifies the bytes against the chosen catalog. Choose catalog publishers you trust.
 
-In WorldPainter, open **Plugins → GitHub catalog**, enter `owner/repository`, and choose **Sync catalog**. Discover shows the indexed packages. **Download** installs a selected package and **Update** installs a newer version from the same source while retaining its enabled state. The app checks the selected repository when you reopen Plugins and retains the most recent catalog for offline browsing. The bundled Blender and Wave Ridges packages can be installed offline. Downloaded plugins also remain usable offline.
+In WorldPainter, open **Plugins → GitHub catalog**, enter `owner/repository`, and choose **Sync catalog**. Discover shows the indexed packages. **Download** installs a selected package. In **Installed**, use **Check for updates** or filter by **Updates available**. **Update to v…** downloads a newer version from the same source and retains its enabled state. The app checks the selected repository when you reopen Plugins and retains the most recent catalog for offline browsing. The bundled Blender and Wave Ridges packages can be installed offline. Downloaded plugins also remain usable offline.
