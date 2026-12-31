@@ -1,6 +1,9 @@
 const FORMAT = "worldpainter-plugin";
 const API = 1;
 const MAX_FILE = 256 * 1024;
+const MAX_INDEX = 2 * 1024 * 1024;
+const MAX_LOGO = 48 * 1024;
+const MAX_INDEX_LOGO = 8 * 1024;
 const MAX_ENTRIES = 128;
 const pluginId = /^[a-z0-9][a-z0-9-]{0,47}$/;
 const engines = new Set(["blank", "flat", "peaks", "islands", "crater"]);
@@ -22,6 +25,21 @@ function repositoryRef(value) {
   return match[1] + "/" + match[2];
 }
 
+function readLogo(value, limit) {
+  if (value === undefined) return;
+  const invalid = () => Error("The plugin logo must be a PNG no larger than 1024 × 1024 pixels.");
+  if (typeof value !== "string" || value.length > Math.ceil(limit / 3) * 4 ||
+      value.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) throw invalid();
+  const length = value.length * 3 / 4 - (value.endsWith("==") ? 2 : value.endsWith("=") ? 1 : 0);
+  if (length < 33 || length > limit) throw invalid();
+  const header = atob(value.slice(0, 32));
+  if (!header.startsWith("\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR")) throw invalid();
+  const dimension = (start) => (header.charCodeAt(start) * 0x1000000) +
+    (header.charCodeAt(start + 1) << 16) + (header.charCodeAt(start + 2) << 8) + header.charCodeAt(start + 3);
+  if (!integer(dimension(16), 1, 1024) || !integer(dimension(20), 1, 1024)) throw invalid();
+  return value;
+}
+
 function readPackage(value) {
   const { format, api, id, name, version, description, author, help, contributes } = value || {};
   if (format !== FORMAT || api !== API) throw Error("This file is not a WPP package for plugin API 1.");
@@ -29,7 +47,9 @@ function readPackage(value) {
       !plain(description, 180) || !plain(author, 60)) throw Error("The WPP manifest has invalid metadata.");
   if (help !== undefined && (!Array.isArray(help) || help.length > 8 || help.some((step) => !plain(step, 240))))
     throw Error("Plugin help must contain up to eight short instructions.");
-  const meta = { format, api, id, version, name: name.trim(), description: description.trim(), author: author.trim(), help };
+  const logo = readLogo(value.logo, MAX_LOGO);
+  const meta = { format, api, id, version, name: name.trim(), description: description.trim(), author: author.trim(), help,
+    ...(logo ? { logo } : {}) };
   if (contributes?.type === "terrain" && id !== "blender") {
     const { generator, seed, sea, baseHeight, program } = contributes;
     if (!engines.has(generator) && generator !== "wasm" ||
@@ -63,8 +83,10 @@ function readIndex(value) {
         typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256))
       throw Error("The plugin index contains an invalid entry.");
     seen.add(id);
-    return { id, version, name, description, author, kind, file, sha256 };
+    const logo = readLogo(entry.logo, MAX_INDEX_LOGO);
+    return { id, version, name, description, author, kind, file, sha256, ...(logo ? { logo } : {}) };
   });
 }
 
-module.exports = { FORMAT, API, MAX_FILE, MAX_ENTRIES, readPackage, readIndex, repositoryRef, pluginVersionOrder };
+module.exports = { FORMAT, API, MAX_FILE, MAX_INDEX, MAX_LOGO, MAX_INDEX_LOGO, MAX_ENTRIES,
+  readPackage, readIndex, repositoryRef, pluginVersionOrder };
