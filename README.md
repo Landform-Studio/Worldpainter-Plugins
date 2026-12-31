@@ -10,3 +10,5 @@ Connect this public repository under **Home → Plugins → GitHub catalog** usi
 You can also save a WPP file and select it with **Add manual**. After installation, switch to **Installed** and turn on the plugin.
 
 Plugin maintainers publish packages under packages/ and regenerate index.json with the WorldPainter plugin SDK. Package file names use <id>-<version>.wpp. Publish a new package version when its contents change.
+
+The [SDK guide](plugin-sdk/README.md) explains the manifest, gives source examples and shows how to build a WPP and index a GitHub catalog.
