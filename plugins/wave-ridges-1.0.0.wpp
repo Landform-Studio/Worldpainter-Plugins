@@ -1,0 +1,21 @@
+{
+  "format": "worldpainter-plugin",
+  "api": 1,
+  "id": "wave-ridges",
+  "version": "1.0.0",
+  "name": "Wave Ridges",
+  "description": "A programmable terrain generator that builds rising ridges and diagonal channels.",
+  "author": "WorldPainter 2027",
+  "help": [
+    "Enable Wave Ridges in Plugins → Installed and choose Use preset.",
+    "Change the seed to shift the ridges."
+  ],
+  "contributes": {
+    "type": "terrain",
+    "generator": "wasm",
+    "seed": 73,
+    "sea": 62,
+    "baseHeight": 70,
+    "program": "AGFzbQEAAAABCQFgBH9/f38BfwMCAQAHCgEGaGVpZ2h0AAAKGAEWAEEyIAAgAWogA2pBH3FqIAFBBHZqCw=="
+  }
+}

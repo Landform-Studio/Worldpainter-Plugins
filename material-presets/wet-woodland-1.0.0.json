@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "name": "Wet Woodland",
+  "fallback": "grass_block",
+  "radius": 3,
+  "seed": 2718,
+  "noiseScale": 21,
+  "heightBlend": 8,
+  "slopeBlend": 5,
+  "biomeGround": true,
+  "biomeTransition": 32,
+  "rules": [
+    {
+      "label": "Stream bed",
+      "material": "gravel",
+      "variant": "clay",
+      "share": 25,
+      "water": "submerged"
+    },
+    {
+      "label": "Exposed ridges",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 25,
+      "water": "any",
+      "slope": [
+        34,
+        null
+      ]
+    },
+    {
+      "label": "Sheltered hollows",
+      "material": "moss_block",
+      "variant": "",
+      "share": 25,
+      "water": "any",
+      "slope": [
+        null,
+        24
+      ],
+      "curve": [
+        null,
+        -0.4
+      ]
+    }
+  ],
+  "id": "wet-woodland",
+  "version": "1.0.0",
+  "description": "Mossy hollows, gravel streams and forest paths with exposed stone.",
+  "author": "Landform Studio"
+}

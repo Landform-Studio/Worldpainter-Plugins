@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "name": "Race Alpine",
+  "fallback": "grass_block",
+  "radius": 3,
+  "seed": 2718,
+  "noiseScale": 28,
+  "heightBlend": 8,
+  "slopeBlend": 5,
+  "biomeGround": true,
+  "biomeTransition": 40,
+  "rules": [
+    {
+      "label": "Stream beds and lakes",
+      "material": "gravel",
+      "variant": "clay",
+      "share": 35,
+      "water": "submerged"
+    },
+    {
+      "label": "Badlands escarpments",
+      "material": "terracotta",
+      "variant": "sandstone",
+      "share": 32,
+      "water": "dry",
+      "biome": "badlands",
+      "slope": [
+        31,
+        null
+      ]
+    },
+    {
+      "label": "Summit cliffs",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 28,
+      "water": "dry",
+      "slope": [
+        35,
+        null
+      ],
+      "drop": [
+        5,
+        null
+      ]
+    },
+    {
+      "label": "Snowy summit",
+      "material": "snow_block",
+      "variant": "calcite",
+      "share": 8,
+      "water": "dry",
+      "biome": "snowy_slopes",
+      "slope": [
+        null,
+        34
+      ],
+      "relativeHeight": [
+        88,
+        null
+      ]
+    },
+    {
+      "label": "Snowline on automatic terrain",
+      "material": "snow_block",
+      "variant": "",
+      "share": 25,
+      "water": "dry",
+      "biome": "automatic",
+      "slope": [
+        null,
+        34
+      ],
+      "relativeHeight": [
+        88,
+        null
+      ]
+    },
+    {
+      "label": "Rocky summit benches",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 28,
+      "water": "dry",
+      "relief": [
+        3,
+        null
+      ],
+      "relativeHeight": [
+        79,
+        null
+      ]
+    },
+    {
+      "label": "Scree fans",
+      "material": "gravel",
+      "variant": "coarse_dirt",
+      "share": 32,
+      "water": "dry",
+      "slope": [
+        22,
+        null
+      ],
+      "relief": [
+        3,
+        null
+      ],
+      "relativeHeight": [
+        58,
+        null
+      ]
+    },
+    {
+      "label": "Forested hollows",
+      "material": "moss_block",
+      "variant": "grass_block",
+      "share": 30,
+      "water": "dry",
+      "biome": "forest",
+      "slope": [
+        null,
+        21
+      ],
+      "curve": [
+        null,
+        -0.65
+      ],
+      "relativeHeight": [
+        null,
+        56
+      ]
+    }
+  ],
+  "id": "race-alpine",
+  "version": "1.0.0",
+  "description": "A high snowline, exposed ridges and fir-green slopes for mountain builds.",
+  "author": "Landform Studio"
+}

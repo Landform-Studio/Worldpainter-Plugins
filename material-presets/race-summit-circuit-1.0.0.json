@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "name": "The RACE · Summit Circuit",
+  "fallback": "grass_block",
+  "radius": 4,
+  "seed": 2718,
+  "noiseScale": 30,
+  "heightBlend": 9,
+  "slopeBlend": 6,
+  "biomeGround": true,
+  "biomeTransition": 40,
+  "rules": [
+    {
+      "label": "Riverbeds and lakes",
+      "material": "gravel",
+      "variant": "clay",
+      "share": 40,
+      "water": "submerged"
+    },
+    {
+      "label": "Badlands cliff bands",
+      "material": "terracotta",
+      "variant": "sandstone",
+      "share": 22,
+      "water": "dry",
+      "biome": "badlands",
+      "slope": [
+        31,
+        null
+      ],
+      "relief": [
+        3,
+        null
+      ]
+    },
+    {
+      "label": "Exposed summit faces",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 32,
+      "water": "dry",
+      "slope": [
+        39,
+        null
+      ],
+      "drop": [
+        5,
+        null
+      ],
+      "relativeHeight": [
+        58,
+        null
+      ]
+    },
+    {
+      "label": "Cold summit cornices",
+      "material": "snow_block",
+      "variant": "",
+      "share": 25,
+      "water": "dry",
+      "biome": "snowy_slopes",
+      "slope": [
+        null,
+        34
+      ],
+      "relativeHeight": [
+        76,
+        null
+      ],
+      "northExposure": [
+        0.24,
+        null
+      ]
+    },
+    {
+      "label": "Summit cap",
+      "material": "snow_block",
+      "variant": "",
+      "share": 25,
+      "water": "dry",
+      "biome": "automatic",
+      "slope": [
+        null,
+        32
+      ],
+      "relativeHeight": [
+        87,
+        null
+      ]
+    },
+    {
+      "label": "Rocky summit ridges",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 26,
+      "water": "dry",
+      "slope": [
+        28,
+        null
+      ],
+      "curve": [
+        0.55,
+        null
+      ],
+      "relativeHeight": [
+        78,
+        null
+      ]
+    },
+    {
+      "label": "Upper scree aprons",
+      "material": "gravel",
+      "variant": "coarse_dirt",
+      "share": 36,
+      "water": "dry",
+      "slope": [
+        24,
+        null
+      ],
+      "relief": [
+        4,
+        null
+      ],
+      "relativeHeight": [
+        62,
+        94
+      ]
+    },
+    {
+      "label": "Wind-cut stone ledges",
+      "material": "stone",
+      "variant": "tuff",
+      "share": 33,
+      "water": "dry",
+      "slope": [
+        36,
+        null
+      ],
+      "drop": [
+        4,
+        null
+      ]
+    },
+    {
+      "label": "Taiga floor",
+      "material": "grass_block",
+      "variant": "coarse_dirt",
+      "share": 32,
+      "water": "dry",
+      "biome": "taiga",
+      "slope": [
+        null,
+        29
+      ]
+    },
+    {
+      "label": "Damp forest hollows",
+      "material": "moss_block",
+      "variant": "grass_block",
+      "share": 42,
+      "water": "dry",
+      "biome": "forest",
+      "slope": [
+        null,
+        20
+      ],
+      "curve": [
+        null,
+        -0.55
+      ],
+      "relativeHeight": [
+        null,
+        54
+      ]
+    },
+    {
+      "label": "Wet meadow pockets",
+      "material": "moss_block",
+      "variant": "grass_block",
+      "share": 54,
+      "water": "dry",
+      "biome": "meadow",
+      "slope": [
+        null,
+        15
+      ],
+      "curve": [
+        null,
+        -0.78
+      ]
+    },
+    {
+      "label": "Raised trail-country shelves",
+      "material": "grass_block",
+      "variant": "coarse_dirt",
+      "share": 14,
+      "water": "dry",
+      "biome": "windswept_hills",
+      "slope": [
+        null,
+        16
+      ],
+      "relativeHeight": [
+        19,
+        62
+      ]
+    }
+  ],
+  "id": "race-summit-circuit",
+  "version": "1.0.0",
+  "description": "A high-altitude race landscape with shaded snow, exposed ridges, scree and wet forest valleys.",
+  "author": "Landform Studio"
+}
